@@ -41,7 +41,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("[workspace 1 silent] " .. terminal .. " -e tmux")
     hl.exec_cmd("[workspace 2 silent] " .. browser)
     hl.exec_cmd("[workspace 3 silent] thunderbird")
-    hl.exec_cmd("[workspace 8 silent] flatpak run dev.miguelrincon.Slipmat")
 --    hl.exec_cmd("[workspace 8 silent] flatpak run com.discordapp.Discord")
     hl.exec_cmd("[workspace 8 silent] slack")
 end)
@@ -55,6 +54,7 @@ end)
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 -- hl.env("XCURSOR_THEME", "macOS")
 -- hl.env("XCURSOR_SIZE", "34")
+hl.env("HYPRSHOT_DIR", '/home/aiden/Documents/Screenshots/')
 
 -----------------------
 ----- PERMISSIONS -----
@@ -256,6 +256,13 @@ hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = "fullscreen
 hl.bind(mainMod .. " + R",         hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P",         hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + W",         hl.dsp.layout("togglesplit"))
+
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region"))
+
+hl.bind(mainMod .. "+ Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
+hl.bind(mainMod .. "+ SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region"))
+
 
 -- -- Move focus with mainMod + arrow keys
 -- hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

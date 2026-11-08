@@ -1,0 +1,9 @@
+version: "0.5"
+processes:
+  codex_ollama_compat:
+    working_dir: "/home/aiden/hacking/codex_ollama_compat/"
+    command: "uv run app.py"
+
+  nullchat:
+    working_dir: "/home/aiden/hacking/null-chat/"
+    command: "uv run main.py"

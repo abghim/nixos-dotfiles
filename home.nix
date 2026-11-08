@@ -96,6 +96,12 @@ in
 		};
 	};
 
+	services.caddy = {
+		enable = true;
+		extraConfig = builtins.readFile ./packages/Caddyfile;
+	};
+
+
 	systemd.user.services.wallpaper = {
 		Unit.Description = "Rocky wallpaper";
 		Service = {
@@ -134,37 +140,40 @@ in
 	home.file.".local/share/fonts/Helvetica".source = ./config/fonts/Helvetica;
 
 	home.packages = with pkgs; [
-		neovim tree-sitter
+		neovim 
+		tree-sitter
 		libnotify
-			ripgrep
-			nil lua-language-server qt6.qtdeclarative
-			nixpkgs-fmt
-			nodejs btop
-			gcc
-			eza
-			quickshell
-			coreutils
-			gnumake
-			rustup
-			zoxide
-			fortune
-			lolcat
-			fastfetch
-			thunar
-			alacritty thunderbird
-			opencode
-			bun
-			slack
-			gum
-			zip unzip
-			docker docker-compose
-			vicinae
-			] ++ [
+		hyprshot
+		ripgrep
+		nil lua-language-server qt6.qtdeclarative
+		nixpkgs-fmt
+		nodejs btop
+		gcc
+		eza
+		quickshell
+		caddy
+		coreutils
+		gnumake
+		rustup
+		codex
+		zoxide
+		fortune
+		lolcat 
+		fastfetch
+		thunar
+		alacritty thunderbird
+		opencode
+		bun
+		slack
+		gum
+		process-compose
+		zip unzip
+		docker docker-compose
+		vicinae
+		] ++ [
 # inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-			(pkgs.writeShellScriptBin "zen" ''
-			 exec flatpak run app.zen_browser.zen "$@"
-			 '')
-			] ++ [
-				inputs.sidra.packages.${pkgs.stdenv.hostPlatform.system}.default
-			];
+		(pkgs.writeShellScriptBin "zen" ''
+		 exec flatpak run app.zen_browser.zen "$@"
+		 '')
+		];
 }

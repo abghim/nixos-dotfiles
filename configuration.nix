@@ -40,6 +40,7 @@
 	networking.networkmanager.enable = true;
 	networking.firewall.enable = false;
 	networking.firewall.allowedTCPPorts = [ 8000 ];
+	networking.hosts."127.0.0.1" = ["chat.localhost"];
 
 	# Set your time zone.
 	time.timeZone = "Asia/Seoul";
