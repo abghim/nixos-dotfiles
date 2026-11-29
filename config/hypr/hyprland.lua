@@ -21,7 +21,7 @@ hl.monitor({
 local terminal    = "ghostty"
 local fileManager = "thunar"
 local menu        = "vicinae toggle" -- "wofi --show run"
-local browser = "flatpak run app.zen_browser.zen"
+local browser = "zen"
 local notif = "swaync-client -t"
 
 -------------------
@@ -298,14 +298,13 @@ hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(notif))
+hl.bind(mainMod .. " + TAB", hl.dsp.focus({workspace = "previous"}))
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })

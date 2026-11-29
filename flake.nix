@@ -7,8 +7,9 @@
 			url = "github:nix-community/home-manager/master";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-		zen-browser = {
-			url = "github:youwen5/zen-browser-flake";
+
+		nur = {
+			url = "github:nix-community/NUR";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
@@ -18,18 +19,18 @@
 			system = "x86_64-linux";
 			modules = [
 				./configuration.nix
-				home-manager.nixosModules.home-manager
-				{
-					home-manager = {
-						extraSpecialArgs = {
-							inherit inputs;
+					home-manager.nixosModules.home-manager
+					{
+						home-manager = {
+							extraSpecialArgs = {
+								inherit inputs;
+							};
+							useGlobalPkgs = true;
+							useUserPackages = true;
+							users.aiden = import ./home.nix;
+							backupFileExtension = "bak";
 						};
-						useGlobalPkgs = true;
-						useUserPackages = true;
-						users.aiden = import ./home.nix;
-						backupFileExtension = "bak";
-					};
-				}
+					}
 			];
 		};
 	};

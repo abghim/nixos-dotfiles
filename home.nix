@@ -12,6 +12,7 @@ configs = {
 	quickshell = "quickshell";
 	nvim = "nvim";
 	alacritty = "alacritty";
+	opencode = "opencode";
 };
 
 in
@@ -96,12 +97,6 @@ in
 		};
 	};
 
-	services.caddy = {
-		enable = true;
-		extraConfig = builtins.readFile ./packages/Caddyfile;
-	};
-
-
 	systemd.user.services.wallpaper = {
 		Unit.Description = "Rocky wallpaper";
 		Service = {
@@ -155,7 +150,6 @@ in
 		coreutils
 		gnumake
 		rustup
-		codex
 		zoxide
 		fortune
 		lolcat 
@@ -169,11 +163,8 @@ in
 		process-compose
 		zip unzip
 		docker docker-compose
+		wine64
 		vicinae
-		] ++ [
-# inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-		(pkgs.writeShellScriptBin "zen" ''
-		 exec flatpak run app.zen_browser.zen "$@"
-		 '')
-		];
+		(inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default)
+	];
 }

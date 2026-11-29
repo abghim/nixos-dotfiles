@@ -86,10 +86,15 @@
 }
 
 .control-center .control-center-list {
-	--noti-bg-hover: transparent;
+	/* Match the popup palette for controls styled by SwayNC. */
+	--noti-bg: 20, 25, 31;
+	--noti-bg-hover: #262a30;
 	--noti-bg-focus: transparent;
-	--noti-bg-alpha: 0;
 	--notification-shadow: none;
+}
+
+.control-center .notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+	background-color: var(--noti-bg-hover);
 }
 
 .control-center .control-center-list,
@@ -101,18 +106,7 @@
 .control-center .notification-row:hover,
 .control-center .notification-row:focus,
 .control-center .notification-row:focus-within,
-.control-center .notification-row .notification-background,
-.control-center .notification-row .notification-background .notification,
-.control-center .notification-group.collapsed .notification-row .notification,
-.control-center .notification-group.collapsed:hover .notification-row:not(:only-child) .notification,
-.control-center .notification-row .notification-background .notification .notification-default-action,
-.control-center .notification-row .notification-background .notification .notification-default-action:hover,
-.control-center .notification-row .notification-background .notification .notification-default-action:active,
-.control-center .notification-row .notification-background .notification .notification-content,
-.control-center .notification-row .notification-background .notification .notification-action,
-.control-center .notification-row .notification-background .notification .notification-action > button,
-.control-center .notification-row .notification-background .notification .notification-action > button:hover,
-.control-center .notification-row .notification-background .notification .notification-action > button:active {
+.control-center .notification-row .notification-background {
 	background: transparent;
 	box-shadow: none;
 }

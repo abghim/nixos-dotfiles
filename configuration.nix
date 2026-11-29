@@ -17,14 +17,6 @@
 		};
 		kernelPackages = pkgs.linuxPackages_latest;
 
-		plymouth = {
-			enable = true;
-			theme = "blahaj";
-			themePackages = [
-				pkgs.plymouth-blahaj-theme
-			];
-		};
-
 		consoleLogLevel = 3;
 		initrd.verbose = false;
 
@@ -48,6 +40,12 @@
 	hardware.graphics.enable = true;
 	nixpkgs.config.allowUnfree = true;
 	services.xserver.videoDrivers = [ "nvidia"];
+
+
+	services.caddy = {
+		enable = true;
+		extraConfig = builtins.readFile ./packages/Caddyfile;
+	};
 
 	hardware.nvidia = {
 		modesetting.enable = true;
@@ -145,7 +143,7 @@
 		awww
 		ghostty
 		vim 
-		wget
+		wget file
 		neovim
 		tmux
 		uv
