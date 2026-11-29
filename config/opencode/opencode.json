@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+	  "code-reviewer": {
+      "description": "Reviews code for best practices and potential issues",
+      "mode": "subagent",
+      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability. Use git diff to find new changes.",
+  "permission": {
+	  "*": "ask",
+	  "read": "allow",
+	  "grep": "allow",
+	  "glob": "allow",
+	  "lsp": "allow"
+  }
+      },
+	  "merger": {
+		  "description": "Merges git branches.",
+		  "mode": "subagent",
+		  "prompt": "You will review and merge git branches. Look for merge diff markers in files. Use context to accurately merge files, make no mistakes.",
+		  "permission": {
+			  "*": "ask",
+			  "read": "allow",
+			  "grep": "allow",
+			  "glob": "allow",
+			  "lsp": "allow"
+		  }
+
+	  },
+	  "general": {
+		  "description": "The multi-purpose agent, useful outside programming.",
+		  "mode": "primary",
+		  "prompt": "You are a multi-purpose general chatbot. Respond to the user in a friendly, informative tone. You are not a programming assistant, a general-purpose chatbot. Use web search frequently for the best answer.",
+		  "permission": {
+			  "*": "ask",
+			  "webfetch": "allow"
+		  }
+	  }
+  },
+  "permission": {
+	  "*": "ask",
+	  "read": "allow",
+	  "grep": "allow",
+	  "glob": "allow",
+	  "lsp": "allow",
+	  "todowrite": "allow"
+  }
+}
