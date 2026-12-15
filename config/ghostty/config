@@ -23,6 +23,7 @@ font-family = "MonacoLigaturized Nerd Font"
 font-size = 16
 font-style = Regular
 
+font-family = "Gowun Dodum"
 
 cursor-style = block
 cursor-style-blink = false
