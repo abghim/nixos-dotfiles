@@ -1,0 +1,3 @@
+model large openai/gpt-6.2-sol --reasoning-effort high --max-tokens 128000
+
+permissions allow view ls glob grep fetch agentic_fetch web_search sourcegraph

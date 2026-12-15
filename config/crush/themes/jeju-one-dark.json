@@ -1,0 +1,16 @@
+{
+  "base": "charmtone-panther",
+  "primary": "#CABBED",
+  "secondary": "#94DFF7",
+  "accent": "#F7B5C7",
+  "keyword": "#F7A967",
+  "bg_base": "#14191F",
+  "bg_least_visible": "#1C2228",
+  "bg_less_visible": "#262A30",
+  "diff_insert_fg": "#98c379",
+  "diff_insert_code_bg": "#2c382b",
+  "diff_insert_gutter_bg": "#283427",
+  "diff_delete_fg": "#e06c75",
+  "diff_delete_code_bg": "#3a2d2f",
+  "diff_delete_gutter_bg": "#36292b"
+}

@@ -38,6 +38,7 @@
   },
   "permission": {
 	  "*": "ask",
+	  "webfetch": "allow",
 	  "read": "allow",
 	  "grep": "allow",
 	  "glob": "allow",

@@ -1,0 +1,37 @@
+{
+  "theme": {
+    "name": "Jeju One Dark",
+    "base": "jeju-one-dark",
+    "syntax": {
+      "text": "#FFFFFF",
+      "comment": "#54846B",
+      "comment_preproc": "#54846B",
+      "keyword": "#F7A967",
+      "keyword_reserved": "#F7A967",
+      "keyword_namespace": "#F7A967",
+      "keyword_type": "#F7B5C7",
+      "operator": "#FFFFFF",
+      "punctuation": "#FFFFFF",
+      "name": "#FFFFFF",
+      "name_builtin": "#CABBED",
+      "name_tag": "#F7B5C7",
+      "name_attribute": "#FFFFFF",
+      "name_class": "#F7B5C7",
+      "name_constant": "#94DFF7",
+      "name_decorator": "#F7B5C7",
+      "name_exception": "#F7B5C7",
+      "name_function": "#CABBED",
+      "name_other": "#FFFFFF",
+      "literal": "#94DFF7",
+      "literal_number": "#94DFF7",
+      "literal_date": "#94DFF7",
+      "literal_string": "#94DFF7",
+      "literal_string_escape": "#94DFF7",
+      "generic_deleted": "#e06c75",
+      "generic_emph": "#FFFFFF",
+      "generic_inserted": "#98c379",
+      "generic_strong": "#FFFFFF",
+      "generic_subheading": "#CABBED"
+    }
+  }
+}

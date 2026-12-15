@@ -111,7 +111,7 @@ hl.config({
             sharp          = false,
             offset         = { 0, 0 },
             scale          = 1.0,
-            color          = "rgba(f7a967aa)",
+            color          = "rgba(cabbedbb)", -- "rgba(f7a967aa)",
             color_inactive = "rgba(00000000)",
         },
 

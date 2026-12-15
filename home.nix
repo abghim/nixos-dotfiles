@@ -13,6 +13,7 @@ configs = {
 	nvim = "nvim";
 	alacritty = "alacritty";
 	opencode = "opencode";
+	crush = "crush";
 };
 
 in
@@ -166,5 +167,7 @@ in
 		wine64
 		vicinae
 		(inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default)
+	] ++ [
+		pkgs.nur.repos.charmbracelet.crush
 	];
 }
