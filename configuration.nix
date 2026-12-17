@@ -7,6 +7,7 @@
 {
 	imports = [
 		./hardware-configuration.nix
+		./modules
 	];
 
 
@@ -128,15 +129,6 @@
 		openFirewall = true;
 	};
 
-	users.users.aiden = {
-		isNormalUser = true;
-		extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-			packages = with pkgs; [
-			tree
-			];
-		shell = pkgs.fish;
-	};
-
 	environment.systemPackages = with pkgs; [
 		git
 		wl-clipboard
@@ -162,8 +154,6 @@
 		QT_IM_MODULES = "wayland;fcitx;ibus";
 	};
 
-# Some programs need SUID wrappers, can be configured further or are
-# started in user sessions.
 	programs.mtr.enable = true;
 	programs.gnupg.agent = {
 		enable = true;
