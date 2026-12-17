@@ -89,8 +89,8 @@
 
 
 	programs.hyprland = {
-			enable = true;
-			xwayland.enable = false;
+		enable = true;
+		xwayland.enable = false;
 	};
 	
 	services.blueman.enable = true;
@@ -130,23 +130,15 @@
 	};
 
 	environment.systemPackages = with pkgs; [
-		git
-		wl-clipboard
-		awww
-		ghostty
-		vim 
-		wget file
-		neovim
-		tmux
-		uv
-		mesa-demos
-		vulkan-tools
-		pciutils
+		git vim neovim
+		wget file tmux coreutils gnumake
 
-		# Korean
-		kdePackages.fcitx5-configtool
-		noto-fonts-cjk-sans
-		noto-fonts-cjk-serif
+		mesa-demos vulkan-tools pciutils
+
+		hyprshot libnotify quickshell fastfetch thunar aww ghostty wl-clipboard vicinae
+		eza zoxide fortune lolcat ripgrep btop gum
+
+		kdePackages.fcitx5-configtool noto-fonts-cjk-sans noto-fonts-cjk-serif
 	];
 
 	environment.sessionVariables = {

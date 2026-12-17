@@ -135,39 +135,9 @@ in
 	home.file.".local/share/fonts/AppleColorEmoji.ttf".source = ./config/fonts/AppleColorEmoji-Linux.ttf;
 	home.file.".local/share/fonts/Helvetica".source = ./config/fonts/Helvetica;
 
-	home.packages = with pkgs; [
-		neovim 
-		tree-sitter
-		libnotify
-		hyprshot
-		ripgrep
-		nil lua-language-server qt6.qtdeclarative
-		nixpkgs-fmt
-		nodejs btop
-		gcc
-		eza
-		quickshell
-		caddy
-		coreutils
-		gnumake
-		rustup
-		zoxide
-		fortune
-		lolcat 
-		fastfetch
-		thunar
-		alacritty thunderbird
-		opencode
-		bun
-		slack
-		gum
-		process-compose
-		zip unzip
-		docker docker-compose
-		wine64
-		vicinae
-		(inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default)
-	] ++ [
-		pkgs.nur.repos.charmbracelet.crush
-	];
+	home.packages = ((import ./modules/pkg/dev.nix) {inherit pkgs;}) 
+		++ ((import ./modules/pkg/app.nix) {inherit pkgs; inherit inputs;})
+		++ ((import ./modules/pkg/nur.nix) {inherit pkgs;})
+		++ ((import ./modules/pkg/misc.nix) {inherit pkgs;})
+		;
 }
